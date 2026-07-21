@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mitra Tekhnik</title> 
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0 !important; padding: 0 !important;
+      width: 100% !important; height: 100% !important;
+      overflow: hidden !important; background-color: #F8FAFF;
+      font-family: sans-serif;
+    }
+    .full-page-apps-script {
+      position: fixed; top: 0; left: 0; bottom: 0; right: 0;
+      width: 100%; height: 100%; border: none; margin: 0; padding: 0;
+      z-index: 1; display: none; 
+    }
+
+    #splashScreen {
+      position: fixed; inset: 0; z-index: 999999;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: linear-gradient(135deg, #4F46E5, #818CF8);
+      color: white; text-align: center;
+    }
+    .btn-masuk {
+      margin-top: 20px; padding: 12px 32px; font-size: 16px; font-weight: bold;
+      border: none; border-radius: 50px; background: #10B981; color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer; transition: 0.2s;
+    }
+    .btn-masuk:active { transform: scale(0.95); }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://dl.dropboxusercontent.com/scl/fi/zwo4geagiyaqpj8xijhhw/DIGIDI-DIGIDI-DJ.ILHAM-Lyrics.mp3?rlkey=o0di6xxacrhkelnflq8dvxq61&st=d5czm3h3&raw=1" type="audio/mpeg">
+  </audio>
+
+  <div id="splashScreen">
+    <h1 style="margin:0; font-size:28px;">Mitra Tekhnik Kudus</h1>
+    <p style="font-size:14px; opacity:0.9;">Ketuk tombol di bawah untuk masuk</p>
+    <button class="btn-masuk" id="btnMulai">Masuk Aplikasi</button>
+  </div>
+
+  <iframe 
+    id="appIframe"
+    allow="autoplay; clipboard-read; clipboard-write; fullscreen" 
+    class="full-page-apps-script" 
+    src="https://script.google.com/macros/s/AKfycbxbyYf9L6J4ycuxhrC0sM-1GXg3k4vebAJ9aL4j-edR0rEcBJGgabgdfM4my-H8I1AY/exec">
+  </iframe>
+
+  <script>
+  document.getElementById('btnMulai').addEventListener('click', function() {
+    var audio = document.getElementById('bgMusic');
+    audio.volume = 0.3;
+    audio.play();
+    document.getElementById('splashScreen').style.display = 'none';
+    document.getElementById('appIframe').style.display = 'block';
+  });
+
+  window.addEventListener('message', function(event) {
+    var audio = document.getElementById('bgMusic');
+   
+    if (event.data === 'pauseMusic') {
+      audio.pause();
+    } 
+    else if (event.data === 'playMusic') {
+      audio.play();
+    }
+  });
+</script>
+</body>
+</html>
